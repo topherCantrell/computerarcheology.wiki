@@ -24,6 +24,7 @@ Headings are specified in familiar github markdown format. Headings are automati
 * Item
 * Item
 ```
+
 # Links
 
 ```
@@ -31,15 +32,20 @@ Headings are specified in familiar github markdown format. Headings are automati
 [url]
 ```
 
-Tables
+# Tables
 
-Links
+```
+|= Header A | Header B |
+| Item      | Item     |
+| Item      | Item     |
+```
 
-Blocks
+# Blocks
 
-PlayMe
+A line that begins with ```{{{``` marks the beginning of a block of lines. The block ends with a line that contains only ```}}}```.
 
-HTML
-
-memory
-
+Types of blocks:
+*  ```{{{``` A <pre> formatted area (no <p> elements are added)
+*  ```{{{HTML```
+*  ```{{{PlayMe```
+*  ```{{{Memory```
