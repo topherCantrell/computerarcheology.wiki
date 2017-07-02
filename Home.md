@@ -82,3 +82,21 @@ Some hardware registers have different functions for read and write. Thus the "r
 ```
 
 A single memory block can contain multiple tables. A single file can contain multiple memory blocks.
+
+# Disassembly Code
+
+The markup processor will find sections of disassembly code. It looks for four hex digits and a colon like this:
+
+```
+# Startup and Interrupts
+
+Reset: 
+; Execution begins here on power-up and reset.
+0000: 00              NOP                         ; This provides a slot ...
+0001: 00              NOP                         ; ... to put in a JP for ...
+0002: 00              NOP                         ; ... development
+0003: C3 D4 18        JP      $18D4               ; Continue startup at 18D4
+0006: 00 00      ; Padding before fixed ISR address
+```
+
+Lines that begin with a ";" are considered code. Lines that begin with "Label:" immediately before and after other lines of code are considered to be labels in the disassembly (like "Reset:" above).
