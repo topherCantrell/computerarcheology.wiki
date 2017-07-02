@@ -24,14 +24,14 @@ Headings are specified in familiar github markdown format. Headings are automati
 * Item
 * Item
 ```
+# Links
 
-
+```
+[some text](url)
+[url]
+```
 
 Tables
-
-Page title
-
-Page image
 
 Links
 
