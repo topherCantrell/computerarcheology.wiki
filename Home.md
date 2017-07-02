@@ -111,6 +111,8 @@ The ```NamesInCode``` tool reads the dissassembly and associated memory block ta
 
 As you flesh out the disassembly you will add/change code labels and memory definitions. Run the ```NamesInCode``` periodically as a disassembly progresses to update the symbols in the comments.
 
+The parser needs to know what kind of CPU the disassembly is for. And it needs to know the various markup files that contain the memory block tables.
+
 ```
 %%cpu = 6502
 %%-1 = Arcade/SpaceInvaders/RAMUse.mark   /Arcade/SpaceInvaders/RAMUse.html
@@ -134,4 +136,4 @@ The comments added by ```NamesInCode``` identify the memory map file that the na
 0029: A7              AND     A                   ; ... closed last time?
 002A: CA 42 00        JP      Z,$0042             ; No ... skip registering the credit
 ```
-The parser needs to know what kind of CPU the disassembly is for. And it needs to know the various markup files that contain the memory block tables.
+
