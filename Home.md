@@ -105,7 +105,21 @@ Lines that begin with a ";" are considered code. Lines that begin with "Label:" 
 
 Disassembly lines are filled with "magic" number addresses. CALL and JUMP statements, for instance, may point to routines that have been given descriptive labels. Memory reads and writes contain the numeric address of a variable that may be defined in a memory block table.
 
-The markup processor finds these labels and defines. The processor changes the numbers to symbolic names in the resulting HTML. The symbolic names become links to the target symbol.
+The markup processor finds these code labels and memory defines. The processor changes the numbers to symbolic names in the resulting HTML. The symbolic names become links to the target symbol. This is great for the web reader! But the archeologist works with the text files filling out the markup bit by bit.
+
+The ```NamesInCode``` tool reads the dissassembly and associated memory block tables. It places the numeric symbols within {...} in the comments. These comment symbols are for the human disassembler. The HTML generator ignores them.
+
+As you flesh out the disassembly you will add/change code labels and memory definitions. Run the ```NamesInCode``` periodically as a disassembly progresses to update the symbols in the comments.
+
+```
+%%cpu = 6502
+%%-1 = Arcade/SpaceInvaders/RAMUse.mark   /Arcade/SpaceInvaders/RAMUse.html
+%%-2 = Arcade/SpaceInvaders/Hardware.mark /Arcade/SpaceInvaders/Hardware.html
+```
+
+There can be multiple memory map files. For instance, there might be one that describes memory usage and one that describes hardware registers.
+
+The comments added by ```NamesInCode``` identify the memory map file that the names come from. Code labels have no pre-amble in the comments.
 
 ```
 0014: 3E 80           LD      A,$80               ; Flag that tells objects ...
@@ -120,17 +134,4 @@ The markup processor finds these labels and defines. The processor changes the n
 0029: A7              AND     A                   ; ... closed last time?
 002A: CA 42 00        JP      Z,$0042             ; No ... skip registering the credit
 ```
-
-These labels are useful when you are disassembling to begin with. The ```NamesInCode``` tool reads the dissassembly and associated memory block tables. It places the numeric symbols within {...} in the comments. These comment symbols are for the human disassembler. The HTML generator ignores them.
-
-Run the updater periodically as a disassembly progresses. 
-
 The parser needs to know what kind of CPU the disassembly is for. And it needs to know the various markup files that contain the memory block tables.
-
-```
-%%cpu = 6502
-%%-1 = Arcade/SpaceInvaders/RAMUse.mark   /Arcade/SpaceInvaders/RAMUse.html
-%%-2 = Arcade/SpaceInvaders/Hardware.mark /Arcade/SpaceInvaders/Hardware.html
-```
-
-There can be multiple memory map files. For instance, there might be one that describes memory usage and one that describes hardware registers.
