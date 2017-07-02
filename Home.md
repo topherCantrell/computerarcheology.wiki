@@ -72,10 +72,10 @@ Some hardware registers have different functions for read and write. Thus the "r
 
 # General Vars
 
-||= Address  || Name                  || Description                                  ||
-||2000||waitOnDraw||Cleared by alien-draw and set by next-alien. This ensures no alien gets missed while drawing.||
+||= Address  || Name                  || Description    ||
+||2000||waitOnDraw||Cleared by alien-draw and set by next-alien. ||
 ||2001|| || ||
-||2002||alienIsExploding||Not-0 if an alien is exploding, 0 if not exploting||
+||2002||alienIsExploding||Not-0 if an alien is exploding, 0 if not exploding||
 ||2003||expAlienTimer||Time (ISR ticks) left in alien-explosion||
 ||2004||alienRow||Row number of current alien (cursor)||
 ```
