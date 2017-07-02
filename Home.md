@@ -46,6 +46,6 @@ A line that begins with ```{{{``` marks the beginning of a block of lines. The b
 
 Types of blocks:
 *  ```{{{``` A &lt;pre> formatted area (no &lt;p> elements are added)
-*  ```{{{HTML```
-*  ```{{{PlayMe```
-*  ```{{{Memory```
+*  ```{{{HTML``` A block of pure HTML that is not processed at all
+*  ```{{{PlayMe``` A block of lines given the "playMe" styling class
+*  ```{{{Memory``` A block of lines that contain tables of memory mappings (more on this below)
