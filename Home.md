@@ -83,7 +83,7 @@ Some hardware registers have different functions for read and write. Thus the "r
 
 A single memory block can contain multiple tables. A single file can contain multiple memory blocks.
 
-# Disassembly Code
+# Blocks of Disassembly Code
 
 The markup processor will find sections of disassembly code. It looks for four hex digits and a colon like this:
 
@@ -99,4 +99,24 @@ Reset:
 0006: 00 00      ; Padding before fixed ISR address
 ```
 
-Lines that begin with a ";" are considered code. Lines that begin with "Label:" immediately before and after other lines of code are considered to be labels in the disassembly (like "Reset:" above).
+Lines that begin with a ";" are considered code. Lines that begin with "Label:" immediately before and after other lines of code are considered to be code (labels like "Reset:" above).
+
+# Labels and Memory References
+
+Disassembly lines are filled with "magic" number addresses. CALL and JUMP statements, for instance, may point to routines that have been given descriptive labels. Memory reads and writes contain the numeric address of a variable that may be defined in a memory block table.
+
+The markup processor finds these labels and defines. The processor changes the numbers to symbolic names in the resulting HTML. The symbolic names become links to the target symbol.
+
+```
+0014: 3E 80           LD      A,$80               ; Flag that tells objects ...
+0016: 32 72 20        LD      ($2072),A           ; {-1_vblankStatus} ... on the lower half of the screen to draw/move
+0019: 21 C0 20        LD      HL,$20C0            ; Decrement ...
+001C: 35              DEC     (HL)                ; ... the general countdown (used for pauses)
+001D: CD CD 17        CALL    $17CD               ; {CheckHandleTilt} Check and handle TILT
+0020: DB 01           IN      A,($01)             ; {-2_INP1} Read coin switch
+0022: 0F              RRCA                        ; Has a coin been deposited (bit 0)?
+0023: DA 67 00        JP      C,$0067             ; Yes ... note that switch is closed and continue at 3F with A=1
+0026: 3A EA 20        LD      A,($20EA)           ; {-1_coinSwitch} Switch is now open. Was it ...
+0029: A7              AND     A                   ; ... closed last time?
+002A: CA 42 00        JP      Z,$0042             ; No ... skip registering the credit
+```
