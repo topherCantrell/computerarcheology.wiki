@@ -45,7 +45,7 @@ Headings are specified in familiar github markdown format. Headings are automati
 A line that begins with ```{{{``` marks the beginning of a block of lines. The block ends with a line that contains only ```}}}```.
 
 Types of blocks:
-*  ```{{{``` A <pre> formatted area (no <p> elements are added)
+*  ```{{{``` A &lt;pre> formatted area (no &lt;p> elements are added)
 *  ```{{{HTML```
 *  ```{{{PlayMe```
 *  ```{{{Memory```
