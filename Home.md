@@ -146,11 +146,16 @@ In the root of the object:
 
 Types of entries:
   * ```copy```    Copy the file from the content directory to the deploy directory
-    * mark: input file
-    * out: output file
+    * copy: name of file to copy
   * ```copyDir``` Copy the directory and files from the content to the deploy
+    * copyDir: name of directory to copy
   * ```mark```    Process the markup and make an HTML file in the deploy
+    * mark: name of the markup input file
+    * out: name of the output HTML file
   * ```dir```     Create a directory in the deploy and process its entries (recursively)
+    * dir: name of directory in the deployment
+    * nav: name of the directory in the HTML (spaces are allowed)
+    * entries: array of entries to process in the directory
 
 ```js
 {
