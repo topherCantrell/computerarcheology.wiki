@@ -139,7 +139,7 @@ The comments added by ```NamesInCode``` identify the memory map file that the na
 
 # Site Info JSON
 
-```json
+```javascript
 {
 	
 	"content_root" : "content/",
