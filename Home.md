@@ -145,6 +145,7 @@ In the root of the object:
   * ```entries``` the root-level entries
 
 Types of entries:
+  * ```separator``` Create a dividing line in the tree
   * ```copy```    Copy the file from the content directory to the deploy directory
     * copy: name of file to copy
   * ```copyDir``` Copy the directory and files from the content to the deploy
