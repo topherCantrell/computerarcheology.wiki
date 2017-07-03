@@ -7,6 +7,14 @@ Each page can have a unique logo that appears in the banner next to the site log
 %%title = Computer Archeology
 ```
 
+# Include
+
+One markup file can include another.
+
+```
+%%include ../Hardware.mark
+```
+
 # Headings
 
 Headings are specified in familiar github markdown format. Headings are automatically added to the page's navigation tree.
