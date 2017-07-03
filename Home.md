@@ -139,36 +139,41 @@ The comments added by ```NamesInCode``` identify the memory map file that the na
 
 # Site Info JSON
 
+In the root of the object:
+  * ```content_root``` defines where the content files begin
+  * ```deploy``` where to write the output
+  * ```entries``` the root-level entries
+
+Types of entries:
+  * ```copy```    Copy the file from the content directory to the deploy directory
+    * mark: input file
+    * out: output file
+  * ```copyDir``` Copy the directory and files from the content to the deploy
+  * ```mark```    Process the markup and make an HTML file in the deploy
+  * ```dir```     Create a directory in the deploy and process its entries (recursively)
+
 ```js
 {
 	
-	"content_root" : "content/",
-	"deploy_root"  : "deploy/",
+    "content_root" : "content/",
+    "deploy_root"  : "deploy/",
 	
-	"entries": [
-		 {"mark": "index.mark",   "out": "index.html"},	     
-	     {"copy": "Arch.jpg"},	     	
+    "entries": [
+        {"mark": "index.mark",   "out": "index.html"},	     
+        {"copy": "Arch.jpg"},	     		     
+        {"copyDir": "js"},
+        {"copyDir": "css"},
+        {"copyDir": "img"},	
 	     
-	     {"copyDir": "js"},
-	     {"copyDir": "css"},
-	     {"copyDir": "img"},	
-	     
-	     {"dir": "Arcade", "nav": "Arcade", "entries": [
-	         {"mark": "Arcade.mark", "out": "index.html"},
-	         {"copy": "Arcade.jpg"},	         
-	         
-	         {"dir": "SpaceInvaders", "nav": "Space Invaders", "entries": [
-	             {"mark": "SpaceInvaders.mark", "out": "index.html"},
-	             {"copy": "SpaceInvaders.jpg"}
-	             
-	             ]
-	         }
-	         	         
-	         ]
-	     }
-	     
-	 ]
-
+        {"dir": "Arcade", "nav": "Arcade", "entries": [
+            {"mark": "Arcade.mark", "out": "index.html"},
+            {"copy": "Arcade.jpg"},	         	         
+            {"dir": "SpaceInvaders", "nav": "Space Invaders", "entries": [
+                {"mark": "SpaceInvaders.mark", "out": "index.html"},
+                {"copy": "SpaceInvaders.jpg"}]
+            }]
+        }
+    ]
 }
 
 ```
