@@ -137,3 +137,39 @@ The comments added by ```NamesInCode``` identify the memory map file that the na
 002A: CA 42 00        JP      Z,$0042             ; No ... skip registering the credit
 ```
 
+# Site Info JSON
+
+```json
+{
+	
+	"content_root" : "content/",
+	"deploy_root"  : "deploy/",
+	
+	"entries": [
+		 {"mark": "index.mark",   "out": "index.html"},	     
+	     {"copy": "Arch.jpg"},	     	
+	     
+	     {"copyDir": "js"},
+	     {"copyDir": "css"},
+	     {"copyDir": "img"},	
+	     
+	     {"dir": "Arcade", "nav": "Arcade", "entries": [
+	         {"mark": "Arcade.mark", "out": "index.html"},
+	         {"copy": "Arcade.jpg"},	         
+	         
+	         {"dir": "SpaceInvaders", "nav": "Space Invaders", "entries": [
+	             {"mark": "SpaceInvaders.mark", "out": "index.html"},
+	             {"copy": "SpaceInvaders.jpg"}
+	             
+	             ]
+	         }
+	         	         
+	         ]
+	     }
+	     
+	 ]
+
+}
+
+```
+
