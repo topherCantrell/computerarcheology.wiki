@@ -1,6 +1,3 @@
-# Hardware and Memory Maps
-
-# Memory Blocks
 
 Memory blocks give human readable names to addresses in memory. These are defined in the form of tables with three columns:
 *  Address - the memory address (or range of addresses)
