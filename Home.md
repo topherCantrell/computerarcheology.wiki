@@ -1,6 +1,8 @@
 # Computer Archeology
 
-This repository contains the tools and content for http://computerarcheology.com
+http://computerarcheology.com
+
+This repository contains the tools and content to generate my Computer Archeology website.
 
 For now click on the individual pages on the right.
 
