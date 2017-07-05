@@ -1,5 +1,3 @@
-# Disassembly Markup
-
 The markup processor will find sections of disassembly code. It looks for four hex digits and a colon like this:
 
 ```
