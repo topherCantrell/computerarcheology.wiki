@@ -1,4 +1,6 @@
-# Computer Archeology Tools
+# Computer Archeology
+
+This repository contains the tools and content for http://computerarcheology.com
 
 For now click on the individual pages on the right.
 
