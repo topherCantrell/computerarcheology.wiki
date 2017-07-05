@@ -1,7 +1,5 @@
-# Web Generator Tool
 
-
-## Site Info JSON
+# Site Info JSON
 
 In the root of the object:
   * ```content_root``` defines where the content files begin
