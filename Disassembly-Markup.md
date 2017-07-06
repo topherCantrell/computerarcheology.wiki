@@ -28,24 +28,31 @@ The parser needs to know what kind of CPU the disassembly is for. And it needs t
 
 ```
 %%cpu = 6502
-%%-1 = Arcade/SpaceInvaders/RAMUse.mark   /Arcade/SpaceInvaders/RAMUse.html
-%%-2 = Arcade/SpaceInvaders/Hardware.mark /Arcade/SpaceInvaders/Hardware.html
+%%-ram  = Arcade/SpaceInvaders/RAMUse.mark   /Arcade/SpaceInvaders/RAMUse.html
+%%-hard = Arcade/SpaceInvaders/Hardware.mark /Arcade/SpaceInvaders/Hardware.html
 ```
 
 There can be multiple memory map files. For instance, there might be one that describes memory usage and one that describes hardware registers.
+
+A variable-set that begins with "-" will load a standard markup file and parse any address tables within. These address definitions are then available to the disassembly that follows.
+
+The token following the "-" gives a hint to the web generator as to how the links should be styled.
+  * ```ram``` Color the links a green color
+  * ```hard``` Color the links a teal color
+  * any other name uses the ```ram``` styling
 
 The comments added by ```NamesInCode``` identify the memory map file that the names come from. Code labels have no pre-amble in the comments.
 
 ```
 0014: 3E 80           LD      A,$80               ; Flag that tells objects ...
-0016: 32 72 20        LD      ($2072),A           ; {-1_vblankStatus} ... on the lower half of the screen to draw/move
+0016: 32 72 20        LD      ($2072),A           ; {-ram_vblankStatus} ... on the lower half of the screen to draw/move
 0019: 21 C0 20        LD      HL,$20C0            ; Decrement ...
 001C: 35              DEC     (HL)                ; ... the general countdown (used for pauses)
 001D: CD CD 17        CALL    $17CD               ; {CheckHandleTilt} Check and handle TILT
-0020: DB 01           IN      A,($01)             ; {-2_INP1} Read coin switch
+0020: DB 01           IN      A,($01)             ; {-hard_INP1} Read coin switch
 0022: 0F              RRCA                        ; Has a coin been deposited (bit 0)?
 0023: DA 67 00        JP      C,$0067             ; Yes ... note that switch is closed and continue at 3F with A=1
-0026: 3A EA 20        LD      A,($20EA)           ; {-1_coinSwitch} Switch is now open. Was it ...
+0026: 3A EA 20        LD      A,($20EA)           ; {-ram_coinSwitch} Switch is now open. Was it ...
 0029: A7              AND     A                   ; ... closed last time?
 002A: CA 42 00        JP      Z,$0042             ; No ... skip registering the credit
 ```
