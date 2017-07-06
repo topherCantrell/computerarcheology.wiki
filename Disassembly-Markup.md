@@ -19,9 +19,22 @@ In memory tables:
 ```
 
 The web generator can replace these numeric constants with the symbolic name. And those names are links to other parts of the code or other pages that contain the memory tables. Thus:
-  * ```JP $1292``` becomes ```JP PrintChar``` (Click on "PrintChar" to jump to that section of code)
-  * ```LD ($2082),A``` becomes ```LD (cursor),A``` (Click on "cursor" to open the memory table in a separate tab)
-  * ```OUT ($12),A``` becomes ```OUT (watchdog),A``` (Click on "watchdog" to open the port table in a separate tab)
+  * ```JP $1292``` becomes ```JP PrintChar``` (click on "PrintChar" to jump to that section of code)
+  * ```LD ($2082),A``` becomes ```LD (cursor),A``` (click on "cursor" to open the memory table in a separate tab)
+  * ```OUT ($12),A``` becomes ```OUT (watchdog),A``` (click on "watchdog" to open the port table in a separate tab)
+
+Some processors, like the Z80, have separate busses for memory access and hardware access. The web generator must be able to differentiate port address $12 (used with IN/OUT) from memory address $12 (used for everything else).
+
+Further more, hardware registers often serve different purposes for reading and writing. Memory location "0008" on the Atari2600: you read it to get the values of the paddle but you write it to set the playfield color. We want to use a different symbol depending on whether the operation is a read or write.
+
+The memory tables allow for ports and bus direction with "p" and "r" and "w":
+```
+|| 0008r  || paddles  || Read the value of the paddles  ||
+|| 0008w  || pfColor  || Set the color of the playfield ||
+|| 0012p  || watchdog || Watchdog register              ||
+|| 0012   || numShips || Number of ships remaining      ||
+|| 0015pw || sndCntr  || Sound control                  ||
+```
 
 ***
 
