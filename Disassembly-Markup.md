@@ -8,7 +8,7 @@ PrintChar:                        (this label is code)
 ; This routine prints a character (this line comment is code)
                                   (this blank line is code)
 0014: 3E 80           LD      A,$80               ; Flag that tells objects ...
-0016: 32 72 20        LD      ($2072),A           ; {-ram_vblankStatus} ... on the lower half of the screen to draw/move
+0016: 32 72 20        LD      ($2072),A           ; ... on the lower half 
 0019: 21 C0 20        LD      HL,$20C0            ; Decrement ...
 ```
 A line is code if:
