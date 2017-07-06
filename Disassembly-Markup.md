@@ -55,4 +55,4 @@ Many processors allow a short-form memory access to the lowest page in memory (0
 
 You can tell the web generator tool what the current value is with a variable set before the disassembly code that uses it. That way the web generator can find the correct memory address symbols.
 
-```%%directPage = 20```
+```%%directPage = 0C00``` Accesses to the direct page go to 0Cxx.
