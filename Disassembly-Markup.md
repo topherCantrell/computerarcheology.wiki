@@ -36,6 +36,12 @@ The memory tables allow for ports and bus direction with "p" and "r" and "w":
 || 0015pw || sndCntr  || Sound control                  ||
 ```
 
+Opcodes are very CPU-dependent. The web generator must know what processor the disassembly is for in order to separate memory from ports and constants from addresses. You must define the CPU variable before the first line of code:
+
+```
+%%cpu = 6502
+```
+
 ***
 
 
