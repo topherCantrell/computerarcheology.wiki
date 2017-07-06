@@ -50,24 +50,35 @@ Opcodes are very CPU-dependent. The web generator must know what processor the d
 
 # Linking Code and Memory Tables
 
+The web generator will look all through the current markup file for code labels and addresses. It does not look in other markup files for code.
+
+Any line in the markup that begins with ";" is considered to be code (a full code line comment).
+
+Any line in the markup that begins with four hex digits and a colon is considered to be code.
+
+Any line in the markup that begins with a word and a colon is considered to be code (a label) if the code before or after that line is code as well.
+
+The web generator can look in several markup files for memory tables. You specify the various files with variable definitions:
+```
+%%-ram  = Arcade/SpaceInvaders/RAMUse.mark   /Arcade/SpaceInvaders/RAMUse.html
+%%-hard = Arcade/SpaceInvaders/Hardware.mark /Arcade/SpaceInvaders/Hardware.html
+```
+
+A variable-set that begins with "-" will load a standard markup file and parse any address tables within. These address definitions are then available to the disassembly that follows.
+
+There can be multiple memory map files. For instance, there might be one that describes memory usage and one that describes hardware registers.
+
+The token following the "-" gives a hint to the web generator as to how the links should be styled.
+  * ```ram``` Color the links a green color
+  * ```hard``` Color the links a teal color
+  * any other name uses the ```ram``` styling
+
+Specifically, the links are given the ```address_``` class preamble like ```address_ram``` or ```address_other```. This allows you to define your own types of memory maps in the CSS.
+
+The first word after the equals is the name of the markup file to parse for information. The second word is the URL of the HTML file that results from the markup! That URL is the target for the links placed in the code. Yes, the tools COULD figure out the URL automatically from the site info JSON object. Maybe one day ...
+
 ***
 
-
-The markup processor will find sections of disassembly code. It looks for four hex digits and a colon like this:
-
-```
-# Startup and Interrupts
-
-Reset: 
-; Execution begins here on power-up and reset.
-0000: 00              NOP                         ; This provides a slot ...
-0001: 00              NOP                         ; ... to put in a JP for ...
-0002: 00              NOP                         ; ... development
-0003: C3 D4 18        JP      $18D4               ; Continue startup at 18D4
-0006: 00 00      ; Padding before fixed ISR address
-```
-
-Lines that begin with a ";" are considered code. Lines that begin with "Label:" immediately before and after other lines of code are considered to be code (labels like "Reset:" above).
 
 # Labels and Memory References
 
@@ -79,26 +90,6 @@ The ```NamesInCode``` tool reads the dissassembly and associated memory block ta
 
 As you flesh out the disassembly you will add/change code labels and memory definitions. Run the ```NamesInCode``` periodically as a disassembly progresses to update the symbols in the comments.
 
-The parser needs to know what kind of CPU the disassembly is for. And it needs to know the various markup files that contain the memory block tables.
-
-```
-%%cpu = 6502
-%%-ram  = Arcade/SpaceInvaders/RAMUse.mark   /Arcade/SpaceInvaders/RAMUse.html
-%%-hard = Arcade/SpaceInvaders/Hardware.mark /Arcade/SpaceInvaders/Hardware.html
-```
-
-There can be multiple memory map files. For instance, there might be one that describes memory usage and one that describes hardware registers.
-
-A variable-set that begins with "-" will load a standard markup file and parse any address tables within. These address definitions are then available to the disassembly that follows.
-
-The token following the "-" gives a hint to the web generator as to how the links should be styled.
-  * ```ram``` Color the links a green color
-  * ```hard``` Color the links a teal color
-  * any other name uses the ```ram``` styling
-
-Specifically, the links are given the ```address_``` class preamble like ```address_ram``` or ```address_other```. This allows you to define your own types of memory maps in the CSS.
-
-The first word after the equals is the name of the markup file to parse for information. The second word is the URL of the HTML file that results from the markup! That URL is the target for the links placed in the code. Yes, the tools COULD figure out the URL automatically from the site info JSON object. Maybe one day ...
 
 The comments added by ```NamesInCode``` identify the memory map file that the names come from. Code labels have no pre-amble in the comments.
 
