@@ -41,6 +41,8 @@ The token following the "-" gives a hint to the web generator as to how the link
   * ```hard``` Color the links a teal color
   * any other name uses the ```ram``` styling
 
+Specifically, the links are given the ```address_``` class preamble like ```address_ram``` or ```address_other```. This allows you to define your own types of memory maps in the CSS.
+
 The comments added by ```NamesInCode``` identify the memory map file that the names come from. Code labels have no pre-amble in the comments.
 
 ```
