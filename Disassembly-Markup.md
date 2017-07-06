@@ -1,3 +1,22 @@
+# Disassembly Code
+
+Blocks of disassembled code appear in regular markup files. The markup processor can figure out what is code and what is plain markup
+```
+# Routines to manipulate the screen (this is not code)
+
+PrintChar:                        (this label is code)
+; This routine prints a character (this line comment is code)
+                                  (this blank line is code)
+0014: 3E 80           LD      A,$80               ; Flag that tells objects ...
+0016: 32 72 20        LD      ($2072),A           ; {-ram_vblankStatus} ... on the lower half of the screen to draw/move
+0019: 21 C0 20        LD      HL,$20C0            ; Decrement ...
+```
+A line is code if:
+  * It begins with 4 hex digits and a colon like ```0014:```
+  * The first non-space character is a semicolon like ```     ; This is a comment```
+  * A line is blank and the next non-blank, non-label line is code
+  * A line begins with a word and a colon like ```ClearScreen:``` and the next non-label, non-blank line is code
+
 # Symbolic Addresses
 
 Disassembly is littered with numeric constants. Many times these constants are counter values or offsets, but often they refer to memory locations:
