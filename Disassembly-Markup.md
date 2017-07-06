@@ -1,6 +1,6 @@
 # Disassembly Code
 
-Blocks of disassembled code appear in regular markup files. The markup processor can figure out what is code and what is plain markup
+Blocks of disassembled code appear in regular markup files. The markup processor automatically identifies blocks of code.
 ```
 # Routines to manipulate the screen (this is not code)
 
@@ -11,7 +11,7 @@ PrintChar:                        (this label is code)
 0016: 32 72 20        LD      ($2072),A           ; ... on the lower half 
 0019: 21 C0 20        LD      HL,$20C0            ; Decrement ...
 ```
-A line is code if:
+A line of markup is code if:
   * It begins with 4 hex digits and a colon like ```0014:```
   * The first non-space character is a semicolon like ```     ; This is a comment```
   * A line is blank and the next non-blank, non-label line is code
