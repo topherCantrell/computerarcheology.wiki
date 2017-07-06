@@ -31,9 +31,9 @@ PrintChar:
 1293: ...
 ```
 
-We create separate markup pages with tables of "address=name" entries to describe memory locations. See the wiki page on [Memory Maps](https://github.com/topherCantrell/computerarcheology/wiki/Memory-Maps).
+We create separate markup pages with tables of "address=name" entries to describe memory locations. See the wiki page on [Memory Maps](https://github.com/topherCantrell/computerarcheology/wiki/Memory-Maps) for the syntax of memory maps.
 
-A typical memory map table looks something like this:
+As an example, a typical memory map table looks something like this:
 ```
 {{{memory
 ||= Address  || Name      || Description                      ||
@@ -42,18 +42,20 @@ A typical memory map table looks something like this:
 }}}
 ```
 
-The markup is regular table markup but wrapped in a ```{{{memory``` block. The 
+The markup is regular table-markup but wrapped in a ```{{{memory``` block. Only tables wrapped in a memory block are parsed as memory maps. 
 
-The web generator can replace these numeric constants with the symbolic name. And those names are links to other parts of the code or other pages that contain the memory tables. Thus:
+This tables says memory address 2082 is given the symbolic name "cursor". The sequence of bytes from 2083 through 20FF is a chunk of memory functioning as "inpBuffer".
+
+# Substitution
+
+The web generator can replace address constants with the symbolic name. And those names are HTML links to other parts of the code or other pages that contain the memory tables. Thus:
   * ```JP $1292``` becomes ```JP PrintChar``` (click on "PrintChar" to jump to that section of code)
   * ```LD ($2082),A``` becomes ```LD (cursor),A``` (click on "cursor" to open the memory table in a separate tab)
   * ```OUT ($12),A``` becomes ```OUT (watchdog),A``` (click on "watchdog" to open the port table in a separate tab)
 
-
-
 # Defining the CPU
 
-Opcodes are very CPU-dependent. The web generator must know what processor the disassembly is for in order to separate memory from ports and constants from addresses. You must define the CPU variable before the first line of code:
+Is a number a constant of an address? It depends on the opcodes for the target CPU. The web generator must know what processor the disassembly is for in order to separate constants from addresses and memory-addresses from port-addresses and constants from addresses. You must define the CPU variable before the first line of code:
 
 ```
 %%cpu = 6502
@@ -61,21 +63,15 @@ Opcodes are very CPU-dependent. The web generator must know what processor the d
 
 # Linking Code and Memory Tables
 
-The web generator will look all through the current markup file for code labels and addresses. It does not look in other markup files for code.
+The web generator will look all through the current markup file for code labels and code addresses. It does not look in other markup files for code.
 
-Any line in the markup that begins with ";" is considered to be code (a full code line comment).
-
-Any line in the markup that begins with four hex digits and a colon is considered to be code.
-
-Any line in the markup that begins with a word and a colon is considered to be code (a label) if the code before or after that line is code as well.
-
-The web generator can look in several markup files for memory tables. You specify the various files with variable definitions:
+Memory maps are usually in separate files so the reader can open code and memory side by side. You specify the various map files with variable definitions:
 ```
 %%-ram  = Arcade/SpaceInvaders/RAMUse.mark   /Arcade/SpaceInvaders/RAMUse.html
 %%-hard = Arcade/SpaceInvaders/Hardware.mark /Arcade/SpaceInvaders/Hardware.html
 ```
 
-A variable-set that begins with "-" will load a standard markup file and parse any address tables within. These address definitions are then available to the disassembly that follows.
+A variable-set that begins with "-" will load a standard markup file and parse any address tables within. These address definitions are then available to the later disassembly code.
 
 There can be multiple memory map files. For instance, there might be one that describes memory usage and one that describes hardware registers.
 
@@ -88,10 +84,9 @@ Specifically, the links are given the ```address_``` class preamble like ```addr
 
 The first word after the equals is the name of the markup file to parse for information. The second word is the URL of the HTML file that results from the markup! That URL is the target for the links placed in the code. Yes, the tools COULD figure out the URL automatically from the site info JSON object. Maybe one day ...
 
-
 # The NamesInCode Tool
 
-The web links between files are great for viewing. But the archeologist works with the raw markup files. The ```NamesInCode``` tool tracks down the symbolic names and adds them to the comments in the raw code markup. This way the archeologist can see the symbols without modifying the numbers in the opcodes. 
+The web links between files are great for web viewing. But the archeologist works with the raw markup files. The ```NamesInCode``` tool tracks down the symbolic names and adds them to the comments in the raw code markup. This way the archeologist can see the symbols without modifying the numbers in the opcodes. 
 
 As you flesh out the disassembly you will add/change code labels and memory definitions. Run the ```NamesInCode``` periodically as a disassembly progresses to update the symbols in the comments.
 
