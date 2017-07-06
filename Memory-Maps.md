@@ -25,10 +25,13 @@ Some hardware registers have different functions for read and write. Thus the "r
 ||2002||alienIsExploding||Not-0 if an alien is exploding, 0 if not exploding||
 ||2003||expAlienTimer||Time (ISR ticks) left in alien-explosion||
 ||2004||alienRow||Row number of current alien (cursor)||
+
 }}}
 ```
 
-A single memory block can contain multiple tables. A single file can contain multiple memory blocks.
+The "General Vars" markup header can appear inside or outside of the ```{{{memory``` block. The parser only looks at table rows within the block.
+
+A single ```{{{memory``` block can contain multiple tables. A single file can contain multiple ```{{{memory``` blocks.
 
 # Separate Buses and Bus Direction
 
