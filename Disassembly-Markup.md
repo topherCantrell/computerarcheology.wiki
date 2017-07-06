@@ -3,6 +3,25 @@ Disassembly is littered with numeric constants. Many times these constants are c
   * Memory locations (RAM and ROM): ```LD ($2082),A```
   * Hardware port locations: ```OUT ($12),A```
 
+Disassembly is about figuring out what these locations are. We place comments and labels in the code to identify routines. We build memory tables that describe memory addresses and how they are used.
+
+In the code:
+```
+PrintChar:
+1292: 35              INC     (HL)                ; Bump the cursor
+1293: ...
+```
+
+In memory tables:
+```
+||= Address || Name   || Description                      ||
+|| 2082     || cursor || The next screen location to fill ||
+```
+
+The web generator can replace these numeric constants with the symbolic name. And those names are links to other parts of the code or other pages that contain the memory tables. Thus:
+  * ```JP $1292``` becomes ```JP PrintChar``` (Click on "PrintChar" to jump to that section of code)
+  * ```LD ($2082),A``` becomes ```LD (cursor),A``` (Click on "cursor" to open the memory table in a separate tab)
+  * ```OUT ($12),A``` becomes ```OUT (watchdog),A``` (Click on "watchdog" to open the port table in a separate tab)
 
 ***
 
