@@ -1,3 +1,12 @@
+Disassembly is littered with numeric constants. Many times these constants are counter values or offsets, but often they refer to memory locations:
+  * Jump-destinations in the code as in ```JP $1292```
+  * Memory locations (RAM and ROM) as in ```LD ($2082),A```
+  * Hardware port locations as in ```OUT ($12),A```
+
+
+***
+
+
 The markup processor will find sections of disassembly code. It looks for four hex digits and a colon like this:
 
 ```
