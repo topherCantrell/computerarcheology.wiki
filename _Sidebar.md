@@ -1,5 +1,5 @@
   * [Wiki Home](https://github.com/topherCantrell/computerarcheology/wiki)
-  * [computerarcheology.com/](http://computerarcheology.com)
+  * [computerarcheology.com](http://computerarcheology.com/)
   * [Journal](https://github.com/topherCantrell/computerarcheology/wiki/Journal)
 # Markup
   * [Basic Page Markup](https://github.com/topherCantrell/computerarcheology/wiki/Basic-Page-Markup)
