@@ -29,3 +29,18 @@ Some hardware registers have different functions for read and write. Thus the "r
 ```
 
 A single memory block can contain multiple tables. A single file can contain multiple memory blocks.
+
+# Separate Buses and Bus Direction
+
+Some processors, like the Z80, have a separate address/data buses for memory access and hardware access. The web generator must differentiate port address $12 (used with IN/OUT) from memory address $12 (used for everything else).
+
+Further more, hardware registers often serve different purposes for reading and writing. Memory location "0008" on the Atari2600: you read it to get the value of the paddles but you write it to set the playfield color. We needto use a different symbol depending on whether the operation is a read or write.
+
+The memory tables allow for ports and bus direction with "p" and "r" and "w":
+```
+|| 0008r  || paddles  || Read the value of the paddles  ||
+|| 0008w  || pfColor  || Set the color of the playfield ||
+|| 0012p  || watchdog || Watchdog register              ||
+|| 0012   || numShips || Number of ships remaining      ||
+|| 0015pw || sndCntr  || Sound control                  ||
+```
