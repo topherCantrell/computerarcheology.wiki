@@ -1,4 +1,4 @@
-# Disassembly Code
+# Blocks of Code Lines
 
 Blocks of disassembled code appear in regular markup files. The markup processor automatically identifies blocks of code.
 ```
@@ -24,20 +24,25 @@ Disassembly is littered with numeric constants. Many times these constants are c
   * Memory locations (RAM and ROM): ```LD ($2082),A```
   * Hardware port locations: ```OUT ($12),A```
 
-Disassembly is about figuring out what these locations are. We place comments and labels in the code to identify routines. We build memory tables that describe memory addresses and how they are used.
-
-In the code:
+Disassembly is about figuring out what these locations are. We place comments and labels in the code to identify routines. For instance, the address "1292" is given the symbolic name "PrintChar":
 ```
 PrintChar:
-1292: 35              INC     (HL)                ; Bump the cursor
+1292: 35        INC   (HL)      ; Bump the cursor
 1293: ...
 ```
 
-In memory tables:
+We create separate markup pages with tables of "address=name" entries to describe memory locations. See the wiki page on [Memory Maps](https://github.com/topherCantrell/computerarcheology/wiki/Memory-Maps).
+
+A typical memory map table looks something like this:
 ```
-||= Address || Name   || Description                      ||
-|| 2082     || cursor || The next screen location to fill ||
+{{{memory
+||= Address  || Name      || Description                      ||
+|| 2082      || cursor    || The next screen location to fill ||
+|| 2083:20FF || inpBuffer || User input buffer                ||
+}}}
 ```
+
+The markup is regular table markup but wrapped in a ```{{{memory``` block. The 
 
 The web generator can replace these numeric constants with the symbolic name. And those names are links to other parts of the code or other pages that contain the memory tables. Thus:
   * ```JP $1292``` becomes ```JP PrintChar``` (click on "PrintChar" to jump to that section of code)
