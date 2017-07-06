@@ -25,7 +25,7 @@ The web generator can replace these numeric constants with the symbolic name. An
 
 Some processors, like the Z80, have separate busses for memory access and hardware access. The web generator must be able to differentiate port address $12 (used with IN/OUT) from memory address $12 (used for everything else).
 
-Further more, hardware registers often serve different purposes for reading and writing. Memory location "0008" on the Atari2600: you read it to get the values of the paddle but you write it to set the playfield color. We want to use a different symbol depending on whether the operation is a read or write.
+Further more, hardware registers often serve different purposes for reading and writing. Memory location "0008" on the Atari2600: you read it to get the value of the paddles but you write it to set the playfield color. We needto use a different symbol depending on whether the operation is a read or write.
 
 The memory tables allow for ports and bus direction with "p" and "r" and "w":
 ```
