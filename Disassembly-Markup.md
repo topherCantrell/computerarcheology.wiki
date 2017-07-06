@@ -77,22 +77,16 @@ Specifically, the links are given the ```address_``` class preamble like ```addr
 
 The first word after the equals is the name of the markup file to parse for information. The second word is the URL of the HTML file that results from the markup! That URL is the target for the links placed in the code. Yes, the tools COULD figure out the URL automatically from the site info JSON object. Maybe one day ...
 
-***
 
+# The NamesInCode Tool
 
-# Labels and Memory References
-
-Disassembly lines are filled with "magic" number addresses. CALL and JUMP statements, for instance, may point to routines that have been given descriptive labels. Memory reads and writes contain the numeric address of a variable that may be defined in a memory block table.
-
-The markup processor finds these code labels and memory defines. The processor changes the numbers to symbolic names in the resulting HTML. The symbolic names become links to the target symbol. This is great for the web reader! But the archeologist works with the text files filling out the markup bit by bit.
-
-The ```NamesInCode``` tool reads the dissassembly and associated memory block tables. It places the numeric symbols within {...} in the comments. These comment symbols are for the human disassembler. The HTML generator ignores them.
+The web links between files are great for viewing. But the archeologist works with the raw markup files. The ```NamesInCode``` tool tracks down the symbolic names and adds them to the comments in the raw code markup. This way the archeologist can see the symbols without modifying the numbers in the opcodes. 
 
 As you flesh out the disassembly you will add/change code labels and memory definitions. Run the ```NamesInCode``` periodically as a disassembly progresses to update the symbols in the comments.
 
+The ```NamesInCode``` tool places the numeric symbols within {...} in the comments. These comment symbols are for the human disassembler. The HTML generator ignores them.
 
-The comments added by ```NamesInCode``` identify the memory map file that the names come from. Code labels have no pre-amble in the comments.
-
+Here is an example of the raw markup modified by ```NamesInCode```:
 ```
 0014: 3E 80           LD      A,$80               ; Flag that tells objects ...
 0016: 32 72 20        LD      ($2072),A           ; {-ram_vblankStatus} ... on the lower half of the screen to draw/move
@@ -106,6 +100,9 @@ The comments added by ```NamesInCode``` identify the memory map file that the na
 0029: A7              AND     A                   ; ... closed last time?
 002A: CA 42 00        JP      Z,$0042             ; No ... skip registering the credit
 ```
+
+Identifiers with a leading "-" represent external memory tables. Identifiers with no preamble represent local code labels.
+
 # Direct Page
 
 Many processors allow a short-form memory access to the lowest page in memory (00xx). Some processors, like the 6809, allow you to specify the upper byte of the direct page address in a special direct page register. This value can change over the course of a program, but it is usually fixed.
