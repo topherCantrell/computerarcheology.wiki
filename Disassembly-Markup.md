@@ -80,7 +80,7 @@ The token following the "-" gives a hint to the web generator as to how the link
   * ```hard``` Color the links a teal color
   * any other name uses the ```ram``` styling
 
-Specifically, the links are given the ```address_``` class preamble like ```address_ram``` or ```address_other```. This allows you to define your own types of memory maps in the CSS.
+Specifically, the links are given the ```addr_``` class preamble like ```addr_ram``` or ```addr_other```. This allows you to define your own types of memory maps in the CSS.
 
 The first word after the equals is the name of the markup file to parse for information. The second word is the URL of the HTML file that results from the markup! That URL is the target for the links placed in the code. Yes, the tools COULD figure out the URL automatically from the site info JSON object. Maybe one day ...
 
