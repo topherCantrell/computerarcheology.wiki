@@ -55,3 +55,6 @@ Types of blocks:
 *  ```{{{HTML``` A block of pure HTML that is not processed at all
 *  ```{{{PlayMe``` A block of lines given the "playMe" styling class
 *  ```{{{Memory``` A block of lines that contain tables of memory mappings (more on this below)
+
+Other tokens on the end of the braces are used to match CSS styling. For instance:
+*  ```{{{plainCode``` matches class style ```block_plainCode```
