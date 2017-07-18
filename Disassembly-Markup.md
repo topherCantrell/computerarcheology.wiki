@@ -147,3 +147,5 @@ Or with indexed opcodes:
 ```
 
 Here the value ```$0100``` is replaced with a link to ```blockTable``` in the memory table. But ```$0511``` is treated as a constant. This is the default treatment of all indexed forms.
+
+Again, the names in ```{...}``` are for the human reader. They are ignored by the web generator. They are updated by the ```NamesInCode``` tool.
