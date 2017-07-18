@@ -65,9 +65,9 @@ Whether a number is a constant or a memory address depends mostly on the opcodes
 
 # Linking Code and Memory Tables
 
-The web generator will look all through the current markup file for code labels and code addresses. It does not look in other markup files for code.
+The web generator will look all through the current markup file for code labels and code addresses. It does not look in other markup files for code labels. It only links the current file to one or more memory map tables.
 
-Memory maps are usually in separate files so the reader can open code and memory side by side. You specify the various map files with variable definitions:
+Memory maps are usually defined in separate files so the reader can open code and memory side by side. You specify the various map files with variable definitions:
 ```
 %%-ram  = Arcade/SpaceInvaders/RAMUse.mark   /Arcade/SpaceInvaders/RAMUse.html
 %%-hard = Arcade/SpaceInvaders/Hardware.mark /Arcade/SpaceInvaders/Hardware.html
