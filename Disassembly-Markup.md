@@ -6,6 +6,7 @@ Blocks of disassembled code appear in regular markup files. The markup processor
 
 PrintChar:                        
 ; This routine prints a character 
+
 0014: 3E 80           LD      A,$80               ; Flag that tells objects ...
 0016: 32 72 20        LD      ($2072),A           ; ... on the lower half 
 0019: 21 C0 20        LD      HL,$20C0            ; Decrement ...
@@ -15,6 +16,8 @@ A line of markup is code if:
   * The first non-space character is a semicolon like ```     ; This is a comment```
   * A line is blank and the next non-blank, non-label line is code
   * A line begins with a word and a colon like ```ClearScreen:``` and the next non-label, non-blank line is code
+
+In the above example, the first line is regular markup (a heading). The other lines in the block are all processed as code.
 
 # Symbolic Addresses
 
