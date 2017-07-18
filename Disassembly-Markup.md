@@ -21,7 +21,7 @@ In the above example, the first line is regular markup (a heading). The lines th
 
 # Symbolic Addresses
 
-Disassembly is littered with numeric constants. Many times these constants are counter values or offsets, but often they refer to memory locations:
+Disassembly is littered with numeric constants. Many times these are counter values or offsets, but often they refer to memory locations:
   * Jump-destinations in the code: ```JP $1292```
   * Memory locations (RAM and ROM): ```LD ($2082),A```
   * Hardware port locations: ```OUT ($12),A```
@@ -44,7 +44,7 @@ As an example, a typical memory map table looks something like this:
 }}}
 ```
 
-The markup is regular table-markup but wrapped in a ```{{{memory``` block. Only tables wrapped in a memory block are parsed as memory maps. 
+This markup is regular table-markup but wrapped in a ```{{{memory``` block. Only tables wrapped in a memory block are parsed as memory maps. 
 
 This tables says memory address 2082 is given the symbolic name "cursor". The sequence of bytes from 2083 through 20FF is a chunk of memory functioning as "inpBuffer".
 
