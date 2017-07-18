@@ -57,7 +57,7 @@ The web generator can replace address constants with the symbolic name. And thos
 
 # Defining the CPU
 
-Is a number a constant of an address? It depends on the opcodes for the target CPU. The web generator must know what processor the disassembly is for in order to separate constants from addresses and memory-addresses from port-addresses and constants from addresses. You must define the CPU variable before the first line of code:
+Whether a number is a constant or a memory address depends mostly on the opcodes for the target CPU. The web generator must know what processor the disassembly is for in order to separate constants from addresses and memory-addresses from port-addresses. You must define the CPU variable before the first line of disassembly code:
 
 ```
 %%cpu = 6502
