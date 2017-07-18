@@ -2,11 +2,10 @@
 
 Blocks of disassembled code appear in regular markup files. The markup processor automatically identifies blocks of code.
 ```
-# Routines to manipulate the screen (this is not code)
+# Routines to manipulate the screen
 
-PrintChar:                        (this label is code)
-; This routine prints a character (this line comment is code)
-                                  (this blank line is code)
+PrintChar:                        
+; This routine prints a character 
 0014: 3E 80           LD      A,$80               ; Flag that tells objects ...
 0016: 32 72 20        LD      ($2072),A           ; ... on the lower half 
 0019: 21 C0 20        LD      HL,$20C0            ; Decrement ...
