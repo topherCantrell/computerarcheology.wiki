@@ -21,7 +21,8 @@ In the above example, the first line is regular markup (a heading). The lines th
 
 # Comment Markup
 
-You may use the standard link markup in your comments like ```; See [Info on galaga](http://galaga.com) for more```
+You may use the standard link markup in your comments like:[[br]]
+```; See [Info on galaga](http://galaga.com) for more```
 
 # Symbolic Addresses
 
