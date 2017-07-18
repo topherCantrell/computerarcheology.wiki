@@ -116,3 +116,26 @@ Many processors allow a short-form memory access to the lowest page in memory (0
 You can tell the web generator tool what the current value is with a variable set before the disassembly code that uses it. That way the web generator can find the correct memory address symbols.
 
 ```%%directPage = 0C00``` Accesses to the direct page go to 0Cxx.
+
+# Forced Symbol Substitution
+
+By default the web generator treats constants and indexed forms as non-memory access. You can override this by adding a "{...}" comment to the disassembly.
+
+For instance, the value ```#$0240``` might be a constant. Or it might be the address of a buffer in memory.
+
+```
+09D8: 8E 02 40        LDX    #$0240      ; This is a constant
+
+09DA: 8E 02 40        LDX    #$0240      ; {inputBuffer} Pointer to the input buffer
+```
+
+As before, the value in the braces does not matter. That is modified by the ```NamesInCode``` tool. The presence of the braces is the hint to the web generator to treat the constant as a memory symbol. In the second line above the ```$0240``` is replaced with a link to the ```inputBuffer``` entry in the memory table.
+
+This hint is useful in index instructions.
+```
+082F: E7 C9 05 11     STB    $0511,U     ; Set the number of lives
+
+0833: E7 C9 01 00     STB    $0100,U     ; {blockTable} Clear the blocked passage
+```
+
+Here the value ```$0100``` is replaced with a link to ```blockTable``` in the memory table. But ```$0511``` is treated as a constant. This is the default treatment of all indexed forms.
