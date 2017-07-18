@@ -17,7 +17,7 @@ A line of markup is code if:
   * A line is blank and the next non-blank, non-label line is code
   * A line begins with a word and a colon like ```ClearScreen:``` and the next non-label, non-blank line is code
 
-In the above example, the first line is regular markup (a heading). The other lines in the block are all processed as code.
+In the above example, the first line is regular markup (a heading). The lines that start with "00xx:" are code lines. The blank line above "0014" is grouped with the code because the line below it is a code line. The line comment and the label are code lines. The blank space above the label is grouped with the code as a code line.
 
 # Symbolic Addresses
 
