@@ -24,6 +24,8 @@ In the above example, the first line is regular markup (a heading). The lines th
 You may use the standard link markup in your comments like:<br>
 ```; See [Info on galaga](http://galaga.com) for more```
 
+You must not use ```{``` or ```}``` or ```@@``` anywhere in a code comment. These are reserved for the web generator and ```NamesInCode``` tool described below.
+
 # Symbolic Addresses
 
 Disassembly is littered with numeric constants. Many times these are counter values or offsets, but often they refer to memory locations:
