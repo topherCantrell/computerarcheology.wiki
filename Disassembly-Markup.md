@@ -19,6 +19,10 @@ A line of markup is code if:
 
 In the above example, the first line is regular markup (a heading). The lines that start with "00xx:" are code lines. The blank line above "0014" is grouped with the code because the line below it is a code line. The line comment and the label are code lines. The blank space above the label is grouped with the code as a code line.
 
+# Comment Markup
+
+You may use the standard link markup in your comments like ```; See [Info on galaga](http://galaga.com) for more```
+
 # Symbolic Addresses
 
 Disassembly is littered with numeric constants. Many times these are counter values or offsets, but often they refer to memory locations:
