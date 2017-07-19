@@ -10,7 +10,6 @@
 | jj     | One byte signed offset (for data) |
 | kmkl   | Two byte signed offset (for data) |
 | ii     | One byte unsigned offset (for data) |
-
 | yy     | Post form (6809) |
 | xx     | System stack push register list (6809) |
 | qq     | System stack pull register list (6809) |
