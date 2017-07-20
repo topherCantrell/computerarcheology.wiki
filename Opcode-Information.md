@@ -10,7 +10,7 @@
 | smsl   | Two byte relative destination address (for flow) |
 | jj     | One byte signed offset (for data) |
 | kmkl   | Two byte signed offset (for data) |
-| zz     | One byte two-register specification (large number of opcodes if enumerated) |
+| zz     | One byte two-register specification (6809 large number of opcodes if enumerated) |
 | yy     | Post form (6809) |
 | xx     | System stack push register list (6809) |
 | qq     | System stack pull register list (6809) |
