@@ -3,9 +3,9 @@
 | Field  | Meaning   |
 | ------ | :--------- |
 | bb     | One byte immediate constant |
-| wmwl   | Two byte immediate constant |
+| wmwl   | Two byte immediate constant (m and l for the endianness) |
 | pp     | One byte direct-page or zero-page address |
-| tmtl   | Two byte absolute memory address (m and l for the endianness) |
+| tmtl   | Two byte absolute memory address |
 | rr     | One byte relative destination address (for flow) |
 | smsl   | Two byte relative destination address (for flow) |
 | jj     | One byte signed offset (for data) |
