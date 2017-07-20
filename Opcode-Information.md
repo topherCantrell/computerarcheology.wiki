@@ -21,8 +21,10 @@
 # The Bus Field
 
 Combinations of 'p', 'r', and 'w':
-  * ```p``` The access is an I/O port (Z80)
-  * ```r``` The access is a read operation
-  * ```w``` The access is a write operation
-  * ```rw``` The access reads and writes (like an increment)
+  * ```pr``` The access is an I/O port read (Z80)
+  * ```pw``` The access is a port write (Z80)
+  * ```prw``` The access reads and writes a port (Z80)
+  * ```r``` The access is a read operation from main memory
+  * ```w``` The access is a write operation to main memory
+  * ```rw``` The access reads and writes main memory (like an increment)
   * The empty string means the operand does not access non-program memory
