@@ -8,10 +8,9 @@
 | tmtl   | Two byte absolute memory address (m and l for the endianness) |
 | rr     | One byte relative destination address (for flow) |
 | smsl   | Two byte relative destination address (for flow) |
-| zz     | One byte two-register specification |
 | jj     | One byte signed offset (for data) |
 | kmkl   | Two byte signed offset (for data) |
-| ii     | One byte unsigned offset (for data) |
+| zz     | One byte two-register specification (large number of opcodes if enumerated) |
 | yy     | Post form (6809) |
 | xx     | System stack push register list (6809) |
 | qq     | System stack pull register list (6809) |
