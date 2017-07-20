@@ -1,3 +1,5 @@
+# The Code Field
+
 | Field  | Meaning   |
 | ------ | :--------- |
 | bb     | One byte immediate constant |
@@ -16,6 +18,11 @@
 | uu     | User stack push register list (6809) |
 | vv     | User stack pull register list (6809) |
 
+# The Bus Field
 
-* a -- in 65C02
-* d -- TSB in 65C02
+Combinations of 'p', 'r', and 'w':
+  * ```p``` The access is an I/O port (Z80)
+  * ```r``` The access is a read operation
+  * ```w``` The access is a write operation
+  * ```rw``` The access reads and writes (like an increment)
+  * The empty string means the operand does not access non-program memory
