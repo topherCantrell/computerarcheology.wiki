@@ -12,8 +12,9 @@ TODO lots of examples
 | tmtl   | Two byte absolute memory address |
 | rr     | One byte relative destination address (for flow) |
 | smsl   | Two byte relative destination address (for flow) |
-| jj     | One byte signed offset (for data) |
+| ii     | One byte signed offset (for data) |
 | kmkl   | Two byte signed offset (for data) |
+| oo     | One byte port address |
 | zz     | One byte two-register specification (6809 large number of opcodes if enumerated) |
 | yy     | Post form (6809) |
 | xx     | System stack push register list (6809) |
