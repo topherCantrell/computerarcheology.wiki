@@ -126,11 +126,13 @@ You can tell the web generator tool what the current value is with a variable se
 
 ```%%directPage = 0C00``` Accesses to the direct page go to 0Cxx.
 
-# Forced Symbol Substitution
+# Symbol Substitution Override
 
-By default the web generator treats constants and indexed forms as non-memory access. You can override for a line of code by "@@" anywhere in the line's comment.
+The web generator does its best to decide if each numeric constant is a memory reference or not. This is not always easy to do. Take ```$100,X``` for instance. We might be using X to walk an array of data in memory at $100. In this case, $100 should be replaced by a symbol. Or we might be using X to point to a screen location and we are writing data seven rows later. In this case, $100 is just an offset and has no memory symbol.
 
-For instance, the value ```#$0240``` might be a constant. Or it might be the address of a buffer in memory.
+The web generator picks one way or another for a particular opcode. If it picks wrong then you can override (reverse) the choice by placing ```@@``` anywhere in the line's comment. 
+
+For instance, the generator picks c
 
 ```
 09D8: 8E 02 40        LDX    #$0240      ; This is a constant
