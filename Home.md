@@ -9,10 +9,10 @@ For now click on the individual pages on the right.
 TODO  More descriptive link paragraphs here.
 
 
-## 1. First
+### 1. First
 asdfasdf
-## 1. Second
+### 2. Second
 lasdkfjlaskdjf
-## 1. Third
+### 3. Third
 lsakdfjlkasjdf
 
